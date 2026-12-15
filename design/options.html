@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>يلا نغني · خيارات الشكل</title><link rel="stylesheet" href="../assets/vendor/cairo.css"><script src="../assets/pictures.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9edf1;color:#22303c;font-family:Cairo,system-ui,sans-serif;line-height:1.6;letter-spacing:normal}
+.top{max-width:900px;margin:auto;padding:28px 20px 4px}.top h1{margin:0;font-size:30px}.top p{margin:4px 0;font-size:18px;color:#4b5d6b}
+.opt{max-width:900px;margin:28px auto;padding:0 20px}.opt>h2{margin:0;font-size:26px}.opt>p{margin:2px 0 14px;font-size:17px;max-width:62ch;color:#40525f}
+.pair{display:flex;flex-wrap:wrap;gap:28px}.shot{margin:0;width:390px;max-width:100%}.shot figcaption{font-size:15px;font-weight:700;color:#4b5d6b;margin-top:8px;text-align:center}
+.ph{position:relative;width:390px;max-width:100%;height:780px;border-radius:44px;border:9px solid #1d2730;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;letter-spacing:normal;padding:0}.pic{display:block;width:100%;height:100%}
+.vid{position:relative;aspect-ratio:16/9;background:#27323c;color:#fff;display:grid;place-items:center;overflow:hidden}.vid .pic{width:46%;height:auto;opacity:.9}.vid span{position:absolute;bottom:8px;inset-inline-start:10px;font-size:13px;font-weight:700;background:#000a;border-radius:8px;padding:1px 10px}
+.foot{margin-top:auto;display:flex;background:#fff;border-top:1px solid #dbe7ee;padding:6px 4px 12px}.foot span{flex:1;min-width:0;text-align:center;display:grid;justify-items:center;font-size:12px;font-weight:700;color:#4a6476;gap:2px}.foot svg,.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-weight:800;font-size:18px}.ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#22303c}
+.card{display:grid;grid-template-rows:1fr auto;min-height:0;text-align:center;font-weight:800;font-size:21px;line-height:1.5;transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s}
+
+/* 1: stage */
+.a{background:#fff7e8}.a .hd{color:#7a1f1f}.a .play{margin:8px 16px;border-radius:30px;overflow:hidden;background:#b3282d;padding:0 0 16px;color:#fff;text-align:center;box-shadow:0 12px 26px #7a1f1f33}
+.valance{height:30px;background:radial-gradient(circle at 50% 0,#d9483b 0 24px,transparent 25px) 0 0/48px 30px repeat-x,#8f1c22}
+.a .spot{height:270px;margin:0 26px;background:radial-gradient(ellipse at 50% 100%,#ffe9a8 0 40%,#f7c95c 41% 62%,#e9a93a 63%);display:grid;place-items:end center}.a .spot .pic{width:230px;height:240px}
+.a .play h3{margin:12px 12px 10px;font-size:24px;line-height:1.5}.a .go{display:inline-block;min-height:60px;padding:0 44px;border-radius:20px;background:#ffd154;color:#5b1418;font-size:23px;font-weight:800}
+.a .stage{margin:0 10px;border-radius:22px;overflow:hidden;background:#b3282d;padding:0 14px 14px}.a .stage .valance{margin:0 -14px 8px}.a .vid{border-radius:10px}
+.a .cue{margin:12px 16px 8px;text-align:center;font-size:28px;font-weight:800}.a .cue b{display:inline-block;width:92px;border-bottom:5px solid #d9483b;margin-inline-start:8px}
+.a .row{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px}.a .card{background:#fff;border-radius:24px;padding:8px;box-shadow:0 4px 0 #ead9b8}.a .card.now{box-shadow:0 0 0 6px #ffc22e,0 10px 20px #7a1f1f33;transform:translateY(-5px)}
+.a .ask{display:flex;gap:10px;padding:10px 16px 18px}.a .ask button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:58px;border-radius:18px;background:#ffe9bd;font-weight:800;font-size:16px}.ask .pic{width:34px;height:34px}
+
+/* 2: board */
+.b{background:#eef1f4}.b .hd{background:#fff}.b .hello{margin:16px 16px 8px;font-size:24px;font-weight:800}.b .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.b .tile{border-radius:20px;background:#fff;border:4px solid #f2b632;padding:10px;text-align:center;font-weight:800;font-size:18px;line-height:1.45}.b .tile .pic{height:150px}.b .tile.empty{border:4px dashed #c4ced6;background:none;color:#5c6d79;display:grid;place-items:center}
+.b .today{margin:14px 16px;min-height:72px;border-radius:20px;background:#17695c;color:#fff;font-size:22px;font-weight:800;width:calc(100% - 32px)}
+.b .vid{margin:0;width:100%}.b .strip{display:flex;align-items:center;gap:8px;min-height:82px;margin:10px 10px 8px;padding:8px 12px;background:#fff;border-radius:18px;border:3px solid #22303c}.b .strip div{width:58px;font-size:13px;font-weight:800;text-align:center;line-height:1.3}.b .strip .pic{height:44px}.b .strip i{width:58px;height:58px;border:3px dashed #8a99a5;border-radius:14px}
+.b .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px;padding:0 10px 18px}.b .card{background:#fff;border-radius:16px;border:4px solid var(--k);padding:5px;font-size:17px}.b .card.now{background:var(--t);box-shadow:0 0 0 4px var(--k)}
+.n{--k:#f2b632;--t:#fff3cf}.s{--k:#ec7fb0;--t:#fde6f0}.j{--k:#4a90e2;--t:#e1eefc}.v{--k:#45a65c;--t:#e0f4e4}
+
+/* 3: path */
+.c{background:linear-gradient(#bfe6f7 0 34%,#a8d97c 34%)}.c .hd{color:#17455c}.c .sky{position:absolute;inset:0;width:100%;height:100%}.c>*:not(.sky){position:relative}
+.c .house{position:absolute!important;display:grid;justify-items:center;font-weight:800;font-size:19px}.c .house>span:first-child{display:grid;place-items:center;width:126px;height:126px;border-radius:50%;background:#fff;border:7px solid #ff8a3c;padding:12px;box-shadow:0 8px 0 #0002}.c .house.off>span:first-child{width:84px;height:84px;border-color:#dfe8d5;background:#f3f7ee}.c .house b{margin-top:8px;background:#fff;border-radius:14px;padding:3px 16px;text-align:center;line-height:1.5}
+.c .vid{margin:0 12px;border-radius:20px;border:5px solid #fff}.c .road{flex:1;position:relative;min-height:0}.c .road svg.way{position:absolute;inset:0;width:100%;height:100%}
+.c .stop{position:absolute;width:118px;height:136px;background:#fff;border-radius:26px;padding:8px;font-size:19px;box-shadow:0 6px 0 #0002;transform:translate(-50%,-50%)}.c .stop.now{box-shadow:0 0 0 7px #ff8a3c,0 8px 0 7px #0002;transform:translate(-50%,-50%) scale(1.09)}
+.c .ask{display:flex;gap:10px;justify-content:center;padding:0 16px 18px}.c .ask button{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#fff;box-shadow:0 5px 0 #0002}.c .ask .pic{width:50px;height:50px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:460px){.opt{padding:0 8px}.top{padding-inline:14px}}
+</style></head><body>
+<header class="top"><h1>يلا نغني: ثلاثة أشكال للاختيار</h1><p>المحتوى نفسه في كل شكل. مكان الفيديو مرسوم هنا، وفي التطبيق يعمل يوتيوب مكانه. اضغط على البطاقات لتجربتها.</p></header>
+
+<section class="opt"><h2>1. المسرح</h2><p>الفيديو على مسرح، وتحته بطاقات كبيرة جداً. عند نهاية الجملة تتوقف الأغنية وينتظر الطفل الكلمة. الأبسط والأهدأ للطفل الصغير.</p>
+<div class="pair"><figure class="shot"><div class="ph a"><div class="hd"><span>يلا نغني</span><span class="ic" data-i="lock"></span></div>
+<div class="play"><div class="valance"></div><div class="spot" data-p="sisi"></div><h3>عندي بيسي</h3><button class="go">يلا نغني</button></div><div class="foot"></div></div><figcaption>الرئيسية</figcaption></figure>
+<figure class="shot"><div class="ph a"><div class="hd"><span class="ic" data-i="home"></span><span>عندي بيسي</span><span class="ic" data-i="lock"></span></div>
+<div class="stage"><div class="valance"></div><div class="vid"><div data-p="sisi" style="display:contents"></div><span>فيديو يوتيوب</span></div></div><div class="cue">اسمها <b></b></div>
+<div class="row" data-cards="sisi far baqa aswad"></div><div class="ask" data-ask></div></div><figcaption>الأغنية: إكمال الكلمة</figcaption></figure></div></section>
+
+<section class="opt"><h2>2. لوح التواصل</h2><p>يشبه أجهزة التواصل البديل. كل بطاقة في مكان ثابت، ولون الإطار يدل على نوع الكلمة. الكلمات المختارة تظهر في شريط الجملة. الأقرب إلى AAC، لكن بطاقاته أصغر.</p>
+<div class="pair"><figure class="shot"><div class="ph b"><div class="hd"><span>يلا نغني</span><span class="ic" data-i="lock"></span></div><div class="hello">أي أغنية تريد؟</div>
+<div class="tiles"><div class="tile"><div data-p="sisi"></div>عندي بيسي</div><div class="tile empty">الأغنية القادمة</div></div><button class="today">تدريب اليوم</button><div class="foot"></div></div><figcaption>الرئيسية</figcaption></figure>
+<figure class="shot"><div class="ph b"><div class="hd"><span class="ic" data-i="home"></span><span>عندي بيسي</span><span class="ic" data-i="lock"></span></div>
+<div class="vid"><div data-p="sisi" style="display:contents"></div><span>فيديو يوتيوب</span></div><div class="strip"><div><span data-p="sisi"></span>سيسي</div><div><span data-p="baqa"></span>بقا</div><i></i></div>
+<div class="grid" data-cards="sisi baqa far kbar tedhak aswad again stop slow" data-k="n s n j v j s s s"></div></div><figcaption>الأغنية: لوح ثابت</figcaption></figure></div></section>
+
+<section class="opt"><h2>3. طريق الأغنية</h2><p>كلمات الأغنية محطات على طريق في الحقل، ويمشي الطفل من كلمة إلى كلمة. أقواها في ترتيب الأحداث والحكاية، لكنه يعرض تفاصيل أكثر على الشاشة.</p>
+<div class="pair"><figure class="shot"><div class="ph c"><svg class="sky" viewBox="0 0 372 762" preserveAspectRatio="none" aria-hidden="true"><circle cx="60" cy="120" r="34" fill="#ffd65a"/><path d="M0 290q90-60 190-20t182-30v522H0z" fill="#8fcb62"/><path d="M190 690C40 610 340 530 200 430S150 330 190 270" fill="none" stroke="#f6e3b4" stroke-width="46" stroke-linecap="round"/></svg>
+<div class="hd"><span>يلا نغني</span><span class="ic" data-i="lock"></span></div><div class="house" style="top:470px;inset-inline-start:122px"><span data-p="sisi"></span><b>عندي بيسي</b></div><div class="house off" style="top:330px;inset-inline-start:160px"><span class="ic" data-i="lock"></span></div><div class="house off" style="top:208px;inset-inline-start:136px"><span class="ic" data-i="lock"></span></div><div class="foot"></div></div><figcaption>الرئيسية</figcaption></figure>
+<figure class="shot"><div class="ph c"><svg class="sky" viewBox="0 0 372 762" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250q90-40 190-10t182-20v542H0z" fill="#8fcb62"/></svg><div class="hd"><span class="ic" data-i="home"></span><span>عندي بيسي</span><span class="ic" data-i="lock"></span></div>
+<div class="vid"><div data-p="sisi" style="display:contents"></div><span>فيديو يوتيوب</span></div><div class="road"><svg class="way" viewBox="0 0 372 380" preserveAspectRatio="none" aria-hidden="true"><path d="M286 92H96C20 92 20 280 96 280H300" fill="none" stroke="#f6e3b4" stroke-width="40" stroke-linecap="round"/></svg><div data-stops="sisi:76:25 baqa:27:25 far:27:75 aswad:76:75"></div></div><div class="ask" data-ask></div></div><figcaption>الأغنية: محطات الكلمات</figcaption></figure></div></section>
+<script>
+const W={sisi:'سيسي',baqa:'بقا',far:'فار',kbar:'كبار',tedhak:'تضحكلي',aswad:'الأسود',again:'مرة ثانية',stop:'توقف',slow:'أبطأ'},pic=id=>SongPictures.svg(id);
+const I={home:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/>',map:'<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>',games:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'},ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const all=(s,f)=>document.querySelectorAll(s).forEach(f);
+all('[data-p]',e=>e.innerHTML=pic(e.dataset.p));all('[data-i]',e=>e.innerHTML=ic(e.dataset.i));
+all('.foot',e=>e.innerHTML=[['home','الرئيسية'],['map','خريطة الطريق'],['star','تدريب اليوم'],['games','الألعاب'],['lock','المعالج']].map(([i,t])=>`<span>${ic(i)}${t}</span>`).join(''));
+all('[data-cards]',e=>{const k=(e.dataset.k||'').split(' ');e.innerHTML=e.dataset.cards.split(' ').map((id,i)=>`<button class="card ${k[i]||''} ${i?'':'now'}">${pic(id)}<span>${W[id]}</span></button>`).join('')});
+all('[data-stops]',e=>e.outerHTML=e.dataset.stops.split(' ').map((s,i)=>{const[id,x,y]=s.split(':');return`<button class="card stop ${i?'':'now'}" style="left:${x}%;top:${y}%">${pic(id)}<span>${W[id]}</span></button>`}).join(''));
+all('[data-ask]',e=>e.innerHTML=['again','stop','slow'].map(id=>`<button aria-label="${W[id]}">${pic(id)}${e.closest('.c')?'':W[id]}</button>`).join(''));
+all('.card',b=>b.onclick=()=>{b.parentNode.querySelectorAll('.card').forEach(x=>x.classList.toggle('now',x===b))});
+</script></body></html>

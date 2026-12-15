@@ -1,0 +1,1 @@
+{"name":"yalla-sing","private":true,"scripts":{"build":"node scripts/build-pwa.cjs","test":"node tests/browser.cjs"}}

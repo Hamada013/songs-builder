@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#d6ebdb"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="يلا نغني">
+<meta name="description" content="أغانٍ ببطاقات مصورة لتدريب الكلام واللغة"><title>يلا نغني</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="assets/icons/icon-192.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/vendor/cairo.css"><link rel="stylesheet" href="assets/flow-ui.css"><link rel="stylesheet" href="assets/parent-gate.css"><link rel="stylesheet" href="assets/intervention.css"><link rel="stylesheet" href="assets/app.css">
+<script defer src="assets/pictures.js"></script><script defer src="assets/songs.js"></script><script defer src="assets/store.js"></script><script defer src="assets/player.js"></script>
+<script defer src="assets/accounts.js" data-app="songs"></script><script defer src="assets/parent-gate.js"></script>
+<script defer src="assets/intervention-goals.js"></script><script defer src="assets/auto-plan.js"></script><script defer src="assets/intervention.js"></script>
+<script defer src="assets/speech-sync.js" data-app="songs"></script><script defer src="assets/speech-entry.js" data-app="songs"></script>
+<script defer src="assets/help.js"></script><script defer src="assets/report.js"></script><script defer src="assets/timing.js"></script><script defer src="assets/app.js"></script><script defer src="assets/pwa.js"></script>
+</head>
+<body data-view="home">
+<header class="bar">
+  <button type="button" class="icon" id="go-home"></button>
+  <button type="button" class="icon lang" id="switch-lang"></button>
+  <span class="gap"></span>
+  <button type="button" class="icon" id="open-tools" hidden></button>
+  <button type="button" class="icon" data-therapist></button>
+</header>
+<main>
+  <section data-page="home">
+    <button type="button" class="logo" id="logo">
+      <img class="face" src="assets/icons/face.webp" alt="" width="1024" height="1024">
+      <span class="note blue"><img src="assets/icons/note-blue.webp" alt=""></span><span class="note red"><img src="assets/icons/note-red.webp" alt=""></span><span class="note green"><img src="assets/icons/note-green.webp" alt=""></span>
+    </button>
+    <h1><button type="button" class="start" id="start"></button></h1>
+    <button type="button" class="help" id="open-help"></button>
+    <p class="contact" dir="ltr"><span>SLP. AhmadGhanem</span><a id="whatsapp" href="https://wa.me/963988451245" target="_blank" rel="noopener" aria-label="WhatsApp +963 988 451 245"></a><a id="website" href="https://ahmadghanem-slp.pages.dev" target="_blank" rel="noopener" aria-label="Website"></a></p>
+  </section>
+  <section data-page="songs" hidden><h1 class="sr" id="songs-title"></h1><div class="tiles" id="tiles"></div></section>
+  <section data-page="song" hidden>
+    <h1 class="sr" id="song-title"></h1>
+    <div class="screen"><div id="video"></div><div id="video-message" role="status" hidden></div></div>
+    <p id="line" aria-hidden="true" hidden></p>
+    <div class="board" id="board"></div>
+    <div id="pop-box"><button type="button" id="pop" hidden></button></div>
+    <div class="dock"><button type="button" class="icon" id="leave"></button><button type="button" class="icon" id="open-lyrics"></button><span class="gap"></span><span id="asks"></span><span class="gap"></span><button type="button" class="icon" id="said" hidden></button><button type="button" class="icon" id="mode"></button></div>
+    <p class="sr" id="live" role="status" aria-live="polite"></p>
+  </section>
+  <section data-page="lyrics" hidden>
+    <h1 id="lyrics-title"></h1><div id="sheet"></div>
+    <div class="dock"><button type="button" class="icon" id="lyrics-back"></button><button type="button" class="icon" id="lyrics-video"></button><span class="gap"></span><label class="add-lines" id="add-lines" hidden><span></span><input type="file" accept=".srt,.vtt,text/plain"></label></div>
+  </section>
+  <section data-page="help" hidden id="help"></section>
+  <section data-page="tools" hidden dir="rtl" lang="ar">
+    <h1>أدوات المعالج</h1><p class="current" id="current-child"></p>
+    <div class="rows"><button type="button" class="row" id="open-accounts"></button><button type="button" class="row" id="open-report"></button><button type="button" class="row" data-open-plan hidden></button><button type="button" class="row" id="open-timing"></button><button type="button" class="row" id="card-words" aria-pressed="false"></button></div>
+  </section>
+  <section data-page="report" hidden dir="rtl" lang="ar" id="report"></section>
+  <section data-page="timing" hidden dir="rtl" lang="ar" id="timing"></section>
+</main>
+<dialog id="accounts" class="suite-account-dialog" aria-labelledby="accounts-title"><div class="account-head"><h2 id="accounts-title">حسابات الأطفال</h2><div class="account-head-tools"><button type="button" data-close aria-label="إغلاق" title="إغلاق"></button></div></div><div id="account-list"></div></dialog>
+<p id="toast" role="status" aria-live="polite" hidden></p>
+</body></html>
