@@ -15,7 +15,7 @@ async function run(type, name, viewport, port) {
     // Locked first screen, then 013.
     assert.ok(await page.locator('.speech-entry').isVisible()); await shot('0-entry');
     await page.fill('.speech-entry [data-number]', '013'); await page.waitForTimeout(700); assert.equal(await page.locator('.speech-entry').count(), 0);
-    await shot('1-home'); await fits('home'); await page.tap('#open-help'); assert.equal(await page.locator('#help .panel').count(), 4 + (await page.evaluate(() => SongsApp.therapist()) ? 1 : 0)); await page.screenshot({ path: `${out}/${name}-14-help.png`, fullPage: true }); await fits('help'); await page.tap('#go-home'); await page.tap('#start'); assert.equal(await page.locator('.tile').count(), 2); await shot('2-songs');
+    await shot('1-home'); await fits('home'); await page.tap('#open-help'); assert.equal(await page.locator('#help .panel').count(), 4 + (await page.evaluate(() => SongsApp.therapist()) ? 1 : 0)); await page.screenshot({ path: `${out}/${name}-14-help.png`, fullPage: true }); await fits('help'); await page.tap('#go-home'); await page.tap('#start'); assert.equal(await page.locator('.tile').count(), await page.evaluate(() => Songs.SONGS.filter(song => song.lang === 'ar').length)); await shot('2-songs');
     await page.tap('#switch-lang'); assert.match(await page.locator('.tile').first().innerText(), /Walking/); assert.equal(await page.evaluate(() => document.documentElement.dir), 'ltr');
     await page.locator('.tile').first().tap(); await asked('play').tap(); await page.waitForFunction(() => window.fake?.s === 1, null, { timeout: 4000 }); await asked('stop').tap(); // an early tap is remembered
     assert.equal(await page.locator('#board .card').count(), 3); await shot('3-english'); await fits('english');

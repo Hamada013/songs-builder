@@ -358,7 +358,7 @@
         setInterval(tick, 15000);
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') run(); });
     }
-    root.SpeechSync = { run, join, joinChild, signInOwner, signOutOwner, detect, parentKey, expect, disconnect, state, link, waiting, sync };
+    root.SpeechSync = { run, join, joinChild, signInOwner, signOutOwner, detect, parentKey, expect, disconnect, state, link, waiting, sync, load };
     if (typeof document === 'undefined') return;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(globalThis);
