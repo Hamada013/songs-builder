@@ -279,6 +279,49 @@
             cards: [['walking', 'walking', 'v'], ['hop', 'hop', 'v'], ['running', 'running', 'v'], ['stopping', 'stop', 'v'], ['tiptoe', 'tiptoe', 'v'], ['jump', 'jump', 'v'], ['swimming', 'swimming', 'v'], ['sleep', 'sleep', 'v'], ['wake', 'wake up', 'v']],
             lines: [19.4, 22.5, 25.8, 29, 32.5, 35.5, 38.9, 42.1, 45.4, 51.9, 58.5, 64.9, 72.8, 79.6, 86.1],
             events: [...verse(19.4), ...verse(32.46), ['tiptoe', 45.4, 50.2, 51.4], ['jump', 51.9, 56.8, 58], ['swimming', 58.5, 63.3, 64.6], ['sleep', 64.9, 69.8, 71.6], ['wake', 72.8, 72.8, 74], ...fast(79.6), ...fast(86.1)]
+        },
+        {
+            id: 'santa', lang: 'en', title: 'Santa Claus Is Coming to Town', by: 'Mary Liguori', video: 'PJ2CuKgyNW0', start: 9, end: 141, cover: 'coming',
+            cards: [['watch', 'watch out', 'v'], ['cry', 'cry', 'v'], ['pout', 'pout', 'v'], ['santa', 'Santa Claus', 'n'], ['coming', 'coming', 'v'], ['town', 'town', 'n'], ['list', 'list', 'n'],
+                ['naughty', 'naughty', 'j'], ['nice', 'nice', 'j'], ['sleeping', 'sleeping', 'v'], ['awake', 'awake', 'j'], ['bad', 'bad', 'j'], ['good', 'good', 'j']],
+            lines: [10.9, 13.9, 18.2, 25.5, 29.1, 32.6, 39.6, 42.8, 46.9, 50.1, 53.4, 58.1, 61.7, 76.4, 79.4, 83.5, 90.8, 94.6, 98.1, 105.2, 108.3, 111.6, 115.5, 119.1, 123, 127.3, 130.9, 134.4],
+            events: [['watch', 11.6, 11.6, 12.3, 'light'], ['cry', 13.5, 13.5, 14], ['pout', 15.2, 15.2, 15.7], ['santa', 18.2, 18.2, 20.2, 'light'], ['coming', 20.7, 20.7, 21.9, 'light'], ['town', 22.4, 22.4, 23.8],
+                ['list', 26.7, 26.7, 27.2], ['naughty', 30.9, 30.9, 31.6, 'light'], ['nice', 31.9, 31.9, 32.5], ['santa', 32.6, 32.6, 34.7, 'light'], ['coming', 35.4, 35.4, 36.6, 'light'], ['town', 37.2, 37.2, 38.7],
+                ['sleeping', 42, 42, 42.8], ['awake', 45.7, 45.7, 46.9], ['bad', 49, 49, 49.5, 'light'], ['good', 49.7, 49.7, 50.2], ['good', 51.1, 51.1, 51.6], ['watch', 55.1, 55.1, 56, 'light'],
+                ['cry', 57.4, 57.4, 58.1], ['pout', 59.2, 59.2, 59.7], ['santa', 61.7, 61.7, 64.1, 'light'], ['coming', 64.7, 64.7, 66.1, 'light'], ['town', 66.7, 66.7, 68.4], ['watch', 77.1, 77.1, 77.8, 'light'],
+                ['cry', 79, 79, 79.5], ['pout', 80.7, 80.7, 81.2], ['santa', 83.5, 83.5, 85.2, 'light'], ['coming', 85.7, 85.7, 86.7, 'light'], ['town', 87.2, 87.2, 88.4], ['list', 92.1, 92.1, 92.6],
+                ['naughty', 96.4, 96.4, 97, 'light'], ['nice', 97.3, 97.3, 98], ['santa', 98.1, 98.1, 100.3, 'light'], ['coming', 100.9, 100.9, 102.2, 'light'], ['town', 102.8, 102.8, 104.4], ['sleeping', 107.4, 107.4, 108.3],
+                ['awake', 110.9, 110.9, 111.6], ['bad', 114.4, 114.4, 114.9, 'light'], ['good', 115.1, 115.1, 115.6], ['good', 116.1, 116.1, 116.6], ['watch', 120.5, 120.5, 121.4, 'light'], ['cry', 122.6, 122.6, 123.1],
+                ['pout', 124.7, 124.7, 125.2], ['santa', 127.3, 127.3, 129, 'light'], ['coming', 129.5, 129.5, 130.8], ['santa', 130.9, 130.9, 132.5, 'light'], ['coming', 133, 133, 134.3], ['santa', 134.4, 134.4, 136.3, 'light'],
+                ['coming', 136.9, 136.9, 137.9, 'light'], ['town', 138.5, 138.5, 139.8]]
+        },
+        {
+            id: 'jingle', lang: 'en', title: 'Jingle Jingle Little Bell', by: 'Noodle & Pals', video: 'WUWzuHyHkjw', start: 11, end: 130, cover: 'bell',
+            cards: [['jingle', 'jingle', 'v'], ['bell', 'bell', 'n'], ['ring', 'ring', 'v'], ['fast', 'fast', 'j'], ['slowly', 'slow', 'j'], ['high', 'high', 'j'], ['low', 'low', 'j'],
+                ['here', 'here', 'j'], ['there', 'there', 'j'], ['everywhere', 'everywhere', 'j']],
+            lines: [13.6, 18.1, 22.5, 27.1, 29.5, 31.8, 36.5, 45.7, 50.6, 61, 65.5, 73.6, 77.8, 82.6, 84.8, 87.1, 91.9, 96.4, 105.7, 110.2, 114.9, 119.6, 124],
+            events: [['jingle', 13.6, 13.6, 14.5, 'light'], ['jingle', 14.6, 14.6, 15.7, 'light'], ['bell', 16.7, 16.7, 18.1], ['ring', 19, 19, 19.8, 'light'], ['bell', 21.3, 21.3, 22.4], ['ring', 22.5, 22.5, 23.3, 'light'],
+                ['fast', 23.8, 23.8, 24.5, 'light'], ['ring', 24.6, 24.6, 25.3, 'light'], ['slowly', 25.8, 25.8, 27], ['ring', 27.1, 27.1, 27.8, 'light'], ['high', 28.3, 28.3, 29.4], ['ring', 29.5, 29.5, 30.2, 'light'],
+                ['low', 30.7, 30.7, 31.7], ['jingle', 31.8, 31.8, 32.8, 'light'], ['jingle', 32.9, 32.9, 34, 'light'], ['bell', 35.1, 35.1, 36.5], ['ring', 37.6, 37.6, 38.4, 'light'], ['bell', 40.1, 40.1, 41.5],
+                ['ring', 45.7, 45.7, 46.5, 'light'], ['fast', 47, 47, 48.4], ['ring', 50.6, 50.6, 51.4, 'light'], ['slowly', 51.9, 51.9, 53.2], ['ring', 61, 61, 61.8, 'light'], ['high', 62.3, 62.3, 63.7],
+                ['ring', 65.5, 65.5, 66, 'light'], ['low', 66.4, 66.4, 67.1], ['jingle', 73.6, 73.6, 74.5, 'light'], ['jingle', 74.6, 74.6, 75.6, 'light'], ['bell', 76.6, 76.6, 77.8], ['ring', 78.9, 78.9, 79.7, 'light'],
+                ['bell', 81.3, 81.3, 82.5], ['ring', 82.6, 82.6, 83.1, 'light'], ['here', 83.9, 83.9, 84.7], ['ring', 84.8, 84.8, 85.3, 'light'], ['there', 86.2, 86.2, 87], ['ring', 87.1, 87.1, 87.9, 'light'],
+                ['ring', 88.5, 88.5, 89.3, 'light'], ['everywhere', 89.8, 89.8, 91.8], ['jingle', 91.9, 91.9, 92.9, 'light'], ['jingle', 93, 93, 94, 'light'], ['bell', 95.1, 95.1, 96.4], ['ring', 97.5, 97.5, 98.4, 'light'],
+                ['bell', 100, 100, 101.4], ['ring', 105.7, 105.7, 106.2, 'light'], ['here', 106.6, 106.6, 107.1], ['ring', 110.2, 110.2, 110.7, 'light'], ['there', 111.2, 111.2, 111.9], ['ring', 114.9, 114.9, 115.7, 'light'],
+                ['ring', 116.2, 116.2, 117, 'light'], ['everywhere', 117.5, 117.5, 119.5], ['jingle', 119.6, 119.6, 120.5, 'light'], ['jingle', 120.6, 120.6, 121.7, 'light'], ['bell', 122.7, 122.7, 124], ['ring', 124.8, 124.8, 125.5, 'light'],
+                ['bell', 126.7, 126.7, 127.7]]
+        },
+        {
+            id: 'santaklaz', lang: 'ar', title: 'سانتا كلوز سوف يزورنا', by: "Nessa's PlayHouse Arabic", video: 'YHvF-3Ok6pM', start: 10, end: 90, cover: 'yazurna',
+            cards: [['atfal', 'أطفال', 'n'], ['istaiddu', 'استعدوا', 'v'], ['tabku', 'تبكوا', 'v'], ['tushaghib', 'تشاغب', 'v'], ['santaklaz', 'سانتا كلوز', 'n', ['سانتا كلاز', 'سانتا كلوس']], ['yazurna', 'يزورنا', 'v'],
+                ['qaima', 'قائمة', 'n'], ['mushaghib', 'مشاغب', 'j'], ['naim', 'نائم', 'j'], ['tastayqiz', 'تستيقظ', 'v'], ['mutii', 'مطيع', 'j']],
+            lines: [12, 17, 23.1, 25.7, 29.3, 34.7, 40.2, 42.5, 45.9, 52, 57.5, 63, 65.4, 68.7, 74.9, 85.3],
+            events: [['atfal', 12.4, 12.4, 13.2, 'light'], ['istaiddu', 13.3, 13.3, 14.4, 'light'], ['tabku', 14.8, 14.8, 15.7, 'light'], ['tushaghib', 16.2, 16.2, 16.9], ['santaklaz', 17, 17, 19.5, 'light'], ['yazurna', 22.2, 22.2, 23.1],
+                ['qaima', 23.8, 23.8, 24.6, 'light'], ['atfal', 24.7, 24.7, 25.7], ['mushaghib', 28, 28, 29.2], ['santaklaz', 29.3, 29.3, 31.1, 'light'], ['yazurna', 33.5, 33.5, 34.7], ['naim', 36.6, 36.6, 37.5, 'light'],
+                ['tastayqiz', 39.3, 39.3, 40.2], ['mutii', 41.9, 41.9, 42.4], ['istaiddu', 42.5, 42.5, 43.6, 'light'], ['atfal', 44.5, 44.5, 45.4], ['atfal', 46.4, 46.4, 47.2, 'light'], ['istaiddu', 47.3, 47.3, 48.5, 'light'],
+                ['tabku', 49, 49, 49.9, 'light'], ['tushaghib', 50.9, 50.9, 51.9], ['santaklaz', 52, 52, 54.1, 'light'], ['yazurna', 56.4, 56.4, 57.5], ['naim', 59.1, 59.1, 60.5, 'light'], ['tastayqiz', 62.2, 62.2, 63],
+                ['mutii', 64.7, 64.7, 65.3], ['istaiddu', 65.4, 65.4, 66.5, 'light'], ['atfal', 67.3, 67.3, 68.2], ['atfal', 69.3, 69.3, 70.1, 'light'], ['istaiddu', 70.2, 70.2, 71.3, 'light'], ['tabku', 71.8, 71.8, 72.7, 'light'],
+                ['tushaghib', 73.8, 73.8, 74.8], ['santaklaz', 74.9, 74.9, 77], ['yazurna', 85.3, 85.3, 88.3]]
         }
     ];
     // The same three request cards under every song. «go» takes the place of «stop» while the song is not playing.
