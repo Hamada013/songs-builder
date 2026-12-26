@@ -1,7 +1,7 @@
 /* The clinic link with a stand-in database (no network): the therapist's device sends the songs' words, a parents' device
- * signs in with name + number, gets the words and sends the child's progress; a device that is not signed in gets nothing.
+ * signs in with the private link, gets the words and sends the child's progress; a device that is not signed in gets nothing.
  * node tests/clinic.cjs [outputFolder] */
-const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), assert = require('node:assert/strict');
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { chromium, webkit } = require(process.env.PLAYWRIGHT || '../../vocabulary-builder/node_modules/playwright');
 const root = path.resolve(__dirname, '..'), out = process.argv[2] || path.join(require('node:os').tmpdir(), 'yalla-sing'); fs.mkdirSync(out, { recursive: true });
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', m4a: 'audio/mp4', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
@@ -9,8 +9,8 @@ const server = http.createServer((req, res) => { if (req.url === '/stand-in') { 
 
 // The stand-in database, with the same permissions as the clinic's rules for what this app uses.
 const NAME = 'سارة', CODE = '123459', until = new Date(Date.now() + 9e9).toISOString();
-const key = crypto.createHash('sha256').update('ساره|' + CODE).digest('hex'), db = new Map();
-db.set('children/kid1', { name: NAME, code: CODE, apps: ['songs'], until }); db.set(`joinCodes/${key}`, { all: false, children: ['kid1'], role: 'parents', valid: true });
+const KEY = 'SARAKEYXX234', LINK = `https://hamada013.github.io/apps/#k=${KEY}`, db = new Map();
+db.set('children/kid1', { name: NAME, code: CODE, apps: ['songs'], until }); db.set(`joinCodes/${KEY}`, { all: false, children: ['kid1'], role: 'parents', valid: true });
 let closed = false; // the new rules are not published yet
 function answer({ op, path: at, data, user }) {
     const owner = user && !user.isAnonymous, device = user && db.get(`devices/${user.uid}`), joined = !!device && db.get(`joinCodes/${device.code}`)?.valid, [place, id, sub] = at.split('/');
@@ -41,7 +41,7 @@ async function run(type, name, port) {
     const browser = await type.launch();
     // The therapist: 013, then files named after their songs. Before signing in they stay on this device.
     const t = await device(browser, port), files = [['sisan.srt', srt('سطر أول', 'سطر ثان')], ['noel.srt', srt('سطر واحد')], ['x.srt', srt('سطر')]].map(([file, buffer]) => ({ name: file, mimeType: 'text/plain', buffer }));
-    await t.page.fill('.speech-entry [data-number]', '013'); await t.page.waitForTimeout(700); await t.page.tap('[data-therapist]'); await t.page.fill('.voc-therapist input', '013'); await t.page.tap('.voc-therapist [type=submit]'); await t.page.tap('#open-timing');
+    await t.page.fill('.speech-entry [data-link]', '013'); await t.page.waitForTimeout(700); await t.page.tap('[data-therapist]'); await t.page.fill('.voc-therapist input', '013'); await t.page.tap('.voc-therapist [type=submit]'); await t.page.tap('#open-timing');
     await t.page.setInputFiles('#timing input[type=file]', files); await t.page.waitForTimeout(300); const toast = () => t.page.locator('#toast').innerText();
     assert.match(await toast(), /2 أغانٍ.*هذا الجهاز فقط.*x\.srt/); assert.deepEqual(await t.words(), { sisan: 2, noel: 1 }); assert.equal(t.calls.length, 0, 'nothing is asked before signing in');
     // Signed in, but the new rules are not published: the words wait and nothing is lost.
@@ -53,8 +53,8 @@ async function run(type, name, port) {
     // A device that is not signed in gets no words.
     const guest = await device(browser, port); await guest.page.waitForTimeout(300); await guest.page.evaluate(() => SongWords.sync(true)); assert.deepEqual(await guest.words(), {}); assert.deepEqual(guest.calls, []);
 
-    // The parents: name + number, the welcome card, then the words are there and the progress goes to the clinic.
-    const p = await device(browser, port); await p.page.fill('.speech-entry [data-name]', NAME); await p.page.fill('.speech-entry [data-number]', CODE); await p.page.tap('.speech-entry [data-enter]'); await p.page.waitForTimeout(1500);
+    // The parents: the private link, the welcome card, then the words are there and the progress goes to the clinic.
+    const p = await device(browser, port); await p.page.fill('.speech-entry [data-link]', LINK); await p.page.tap('.speech-entry [data-enter]'); await p.page.waitForTimeout(1500);
     const welcome = p.page.locator('.speech-welcome button'); await p.page.screenshot({ path: `${out}/${name}-clinic-welcome.png` }); if (await welcome.count()) await welcome.first().tap(); await p.page.waitForTimeout(300); assert.equal(await p.page.locator('.speech-entry').count(), 0);
     await p.page.tap('#start'); await p.page.waitForTimeout(500); assert.deepEqual(await p.words(), { sisan: 2, noel: 1 }); assert.equal(await p.page.evaluate(() => SongsProgress.active()?.name), NAME);
     await p.page.locator('[data-song=sisan]').tap(); await p.page.tap('#open-lyrics'); await p.page.waitForTimeout(100); assert.match(await p.page.locator('#sheet').innerText(), /سطر\s+أول/); assert.ok(!await p.page.locator('#add-lines').isVisible()); assert.ok(!await p.page.locator('#open-tools').isVisible());
