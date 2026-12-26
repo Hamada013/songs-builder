@@ -16,5 +16,9 @@
         data.active = child.id; return write(data) ? child : null;
     }
     const saveSession = session => change(child => { const list = child.sessions ||= [], at = list.findIndex(entry => entry.id === session.id); if (at < 0) list.push(session); else list[at] = session; if (list.length > 600) list.splice(0, list.length - 600); });
-    root.SongsProgress = { KEY, children: () => read().children, active, select, signIn, saveSession, intervention: () => active()?.intervention || null, saveIntervention: plan => change(child => { child.intervention = plan; }) };
+    // Favourite songs: with the child, or on this device while no child is open.
+    const LOVES = 'songs-loves', loves = () => { const child = active(); if (child) return child.loves || []; try { return JSON.parse(localStorage.getItem(LOVES)) || []; } catch { return []; } };
+    /** Turns a favourite on or off; true when it is one now. */
+    function love(id) { const list = loves(), on = !list.includes(id), next = on ? [...list, id] : list.filter(entry => entry !== id); if (!change(child => { child.loves = next; })) try { localStorage.setItem(LOVES, JSON.stringify(next)); } catch {} return on; }
+    root.SongsProgress = { KEY, children: () => read().children, active, select, signIn, saveSession, loves, love, intervention: () => active()?.intervention || null, saveIntervention: plan => change(child => { child.intervention = plan; }) };
 })(globalThis);

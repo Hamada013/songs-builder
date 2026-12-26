@@ -11,8 +11,8 @@
         chat: '<path d="M4 20l1.300-3.900A8 8 0 1 1 8 19z"/><path d="M9.200 9.300c.3 2 1.600 3.400 3.600 4.100l1.100-1.100 1.800.8-.4 1.600c-3.400.2-6.600-3-6.400-6.400l1.600-.4.8 1.800z"/>', globe: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.500 2.500 14.500 0 17M12 3.500c-2.500 2.500-2.500 14.500 0 17"/>'
     };
     const T = {
-        ar: { start: 'يلا نغني', logo: 'افتح الأغاني', songs: 'الأغاني', home: 'الرئيسية', lang: 'English songs', sing: 'الأغنية مستمرة والبطاقات تضيء', show: 'تتوقف الأغنية وتكبر البطاقة، ثم تكمل', wait: 'تتوقف الأغنية وتنتظر كلمة الطفل', said: 'قالها بصوته', offline: 'تحتاج الأغنية إلى الإنترنت.', gone: 'هذا الفيديو غير متاح الآن.', loading: 'الأغنية قادمة…', retry: 'إعادة المحاولة', waitFor: 'ما الكلمة؟', help: 'كيف يعمل التطبيق؟', noChild: 'افتح حساب طفل أولاً ليُحفظ تقدمه.', lyrics: 'كلمات الأغنية', video: 'الأغنية', addLines: 'أضف نص الأغنية (SRT)' },
-        en: { start: "Let's sing", logo: 'Open the songs', songs: 'Songs', home: 'Home', lang: 'الأغاني العربية', sing: 'The song plays and the cards light up', show: 'The song stops, the card grows, then it goes on', wait: 'The song stops and waits for the child', said: 'Said it aloud', offline: 'The song needs the internet.', gone: 'This video is not available now.', loading: 'The song is coming…', retry: 'Try again', waitFor: 'What is the word?', help: 'How does it work?', noChild: 'Open a child account first to save progress.', lyrics: 'Song words', video: 'The song', addLines: 'Add the song text (SRT)' }
+        ar: { start: 'يلا نغني', love: 'أغنية مفضلة', logo: 'افتح الأغاني', songs: 'الأغاني', home: 'الرئيسية', lang: 'English songs', sing: 'الأغنية مستمرة والبطاقات تضيء', show: 'تتوقف الأغنية وتكبر البطاقة، ثم تكمل', wait: 'تتوقف الأغنية وتنتظر كلمة الطفل', said: 'قالها بصوته', offline: 'تحتاج الأغنية إلى الإنترنت.', gone: 'هذا الفيديو غير متاح الآن.', loading: 'الأغنية قادمة…', retry: 'إعادة المحاولة', waitFor: 'ما الكلمة؟', help: 'كيف يعمل التطبيق؟', noChild: 'افتح حساب طفل أولاً ليُحفظ تقدمه.', lyrics: 'كلمات الأغنية', video: 'الأغنية', addLines: 'أضف نص الأغنية (SRT)' },
+        en: { start: "Let's sing", love: 'Favourite song', logo: 'Open the songs', songs: 'Songs', home: 'Home', lang: 'الأغاني العربية', sing: 'The song plays and the cards light up', show: 'The song stops, the card grows, then it goes on', wait: 'The song stops and waits for the child', said: 'Said it aloud', offline: 'The song needs the internet.', gone: 'This video is not available now.', loading: 'The song is coming…', retry: 'Try again', waitFor: 'What is the word?', help: 'How does it work?', noChild: 'Open a child account first to save progress.', lyrics: 'Song words', video: 'The song', addLines: 'Add the song text (SRT)' }
     };
     const get = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } }, put = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
     const TIMES = 'songs-timing-v1';
@@ -49,8 +49,15 @@
         label($('#mode'), t[mode]); $('#mode').dataset.mode = mode; $('#mode').innerHTML = pic(mode); label($('#said'), t.said);
         $('#open-tools').hidden = !therapist() || view === 'tools'; document.body.classList.toggle('words', get('songs-words', '') === 'on');
     }
+    // The child's favourite songs come first the next time the page opens; a tap on the heart never moves the songs under the finger.
     function paintSongs() {
-        $('#tiles').replaceChildren(...window.Songs.SONGS.filter(song => song.lang === lang).map(song => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.song = song.id; b.innerHTML = `${pic(song.cover)}<span>${song.title}</span>`; b.onclick = () => openSong(song); return b; }));
+        const loved = P.loves(), list = window.Songs.SONGS.filter(song => song.lang === lang);
+        $('#tiles').replaceChildren(...[...list.filter(song => loved.includes(song.id)), ...list.filter(song => !loved.includes(song.id))].map(song => {
+            const box = document.createElement('div'), b = document.createElement('button'), heart = document.createElement('button'); box.className = 'song'; b.type = heart.type = 'button';
+            b.className = 'tile'; b.dataset.song = song.id; b.innerHTML = `${pic(song.cover)}<span>${song.title}</span>`; b.onclick = () => openSong(song);
+            heart.className = 'love'; heart.innerHTML = window.SuiteMotion?.heart() || ''; heart.setAttribute('aria-label', `${T[lang].love}: ${song.title}`); heart.title = T[lang].love; heart.setAttribute('aria-pressed', loved.includes(song.id));
+            heart.onclick = () => heart.setAttribute('aria-pressed', P.love(song.id)); box.append(b, heart); return box;
+        }));
     }
 
     // ---- One song ----
@@ -173,7 +180,7 @@
     async function addText(event) { const files = [...event.target.files]; event.target.value = ''; if (files.length) toast(window.SongWords.explain(await window.SongWords.addFiles(files, sheetSong))); }
 
     // ---- Therapist ----
-    function paintTools() { const child = P.active(); $('#current-child').textContent = child ? `الحساب المفتوح: ${child.name}` : 'لا يوجد حساب مفتوح. افتح حساب طفل ليُحفظ تقدمه.'; $('#card-words').setAttribute('aria-pressed', String(get('songs-words', '') === 'on')); $('#open-report').disabled = !child; }
+    function paintTools() { const child = P.active(); $('#current-child').textContent = child ? `الحساب المفتوح: ${child.name}` : 'لا يوجد حساب مفتوح. افتح حساب طفل ليُحفظ تقدمه.'; $('#card-words').setAttribute('aria-checked', String(get('songs-words', '') === 'on')); $('#open-report').disabled = !child; }
     async function accounts() {
         if (!therapist() && P.children().length && !await window.ChildAccountGate.request()) return;
         window.SuiteAccounts.render($('#account-list'), P.children(), child => { const pick = document.createElement('button'); pick.type = 'button'; pick.onclick = () => { P.select(child.id); $('#accounts').close(); paintTools(); toast(`فُتح حساب ${child.name}`); }; return window.SuiteAccounts.row(child, pick); });
@@ -182,7 +189,7 @@
 
     const fill = (id, icon, text, extra = '') => { $(id).innerHTML = svg(ICON[icon]) + `<span>${text}</span>${extra}`; };
     $('#go-home').innerHTML = $('#leave').innerHTML = pic('home'); $('#lyrics-back').innerHTML = $('#go-home').innerHTML; $('#leave').onclick = $('#lyrics-back').onclick = () => show('songs'); $('#open-lyrics').innerHTML = pic('words'); $('#open-lyrics').onclick = () => { sheetSong = now.song; show('lyrics'); }; $('#lyrics-video').innerHTML = pic('tv'); $('#lyrics-video').onclick = () => openSong(sheetSong); $('#add-lines input').onchange = addText; $('#open-tools').innerHTML = svg(ICON.tools); $('#open-tools').setAttribute('aria-label', 'أدوات المعالج'); $('#said').innerHTML = pic('mouth'); $('#whatsapp').innerHTML = svg(ICON.chat); $('#website').innerHTML = svg(ICON.globe);
-    fill('#open-accounts', 'child', 'حسابات الأطفال'); fill('#open-report', 'report', 'تقرير الطفل'); fill('[data-open-plan]', 'plan', 'خطة التدخل'); fill('#open-timing', 'clock', 'توقيت الكلمات'); fill('#card-words', 'words', 'إظهار الكلمات على البطاقات', '<span class="switch"></span>');
+    fill('#open-accounts', 'child', 'حسابات الأطفال'); fill('#open-report', 'report', 'تقرير الطفل'); fill('[data-open-plan]', 'plan', 'خطة التدخل'); fill('#open-timing', 'clock', 'توقيت الكلمات'); fill('#card-words', 'words', 'إظهار الكلمات على البطاقات', '<span class="switch"><i></i></span>');
     $('#accounts [data-close]').innerHTML = svg(ICON.close); $('#accounts [data-close]').onclick = () => $('#accounts').close();
     $('#go-home').onclick = () => show(view === 'report' || view === 'timing' ? 'tools' : 'home');
     $('#switch-lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; put('songs-lang', lang); show('songs'); };

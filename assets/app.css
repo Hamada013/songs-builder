@@ -20,7 +20,8 @@ h1{margin:0}.start{min-height:72px;padding:4px 52px 8px;border:0;border-radius:2
 
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;width:min(1000px,100%);margin:auto;padding:10px 18px 30px}
 .tile{display:grid;gap:4px;padding:16px;border:0;border-radius:32px;background:#fff;font-size:24px;font-weight:800}.tile .pic{width:min(100%,250px);margin:auto}
-@media(max-width:599px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-inline:12px}.tile{padding:12px 8px;border-radius:26px;font-size:18px;align-content:start}}
+.song{position:relative;display:grid}.love{position:absolute;inset-block-start:4px;inset-inline-end:4px;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:none}.love .sm-heart{width:32px;height:32px}.love:active .sm-heart{transform:scale(.9)}
+@media(max-width:599px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-inline:12px}.tile{padding:42px 8px 12px;border-radius:26px;font-size:18px;align-content:start}}
 
 /* Song: the video on top, the lyric line, three cards that change with the song, and a thin row of small icons. */
 body[data-view=song]{height:100dvh;overflow:hidden}body[data-view=song] .bar{display:none}
@@ -60,7 +61,7 @@ body[data-view=song]{height:100dvh;overflow:hidden}body[data-view=song] .bar{dis
 [data-page=tools],[data-page=report],[data-page=timing]{width:min(820px,100%);margin:auto;padding:4px 18px 40px}[data-page=tools] h1,.report h1,.timing h1{font-size:28px}
 .current{margin:2px 0 16px;font-size:18px;color:#38505c}.rows{display:grid;gap:10px}
 .row{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;padding:8px 18px;border:0;border-radius:20px;background:#fff;font-size:19px;font-weight:800;text-align:start}.row svg{flex:none;width:28px;height:28px;color:var(--go)}.row[data-speech-sync]{color:var(--ink)!important}.row[data-speech-sync]::after{content:attr(aria-label)}
-.row .switch{margin-inline-start:auto;width:54px;height:32px;border-radius:16px;background:#aebbc3;padding:4px;transition:background .2s}.row .switch::before{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:translate .2s}.row[aria-pressed=true] .switch{background:var(--go)}.row[aria-pressed=true] .switch::before{translate:-22px 0}
+.row .switch{flex:none;margin-inline-start:auto;width:54px;height:32px;border-radius:16px;background:#aebbc3;padding:4px;transition:background .2s}.row .switch i{display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:translate .2s}.row[aria-checked=true] .switch{background:var(--go)}.row[aria-checked=true] .switch i{translate:-22px 0}
 .panel{margin:14px 0;padding:16px 18px;border-radius:22px;background:#fff}.panel h2{margin:0 0 8px;font-size:20px}.panel p{margin:4px 0;color:#42545f}
 .act{min-height:50px;padding:4px 22px;border:0;border-radius:16px;background:var(--go);color:#fff;font-weight:800;font-size:17px}.act.quiet{background:#e6eeea;color:var(--ink)}.act:disabled{opacity:.5}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}

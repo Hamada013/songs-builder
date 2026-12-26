@@ -13,6 +13,7 @@
 <script defer src="assets/intervention-goals.js"></script><script defer src="assets/auto-plan.js"></script><script defer src="assets/intervention.js"></script>
 <script defer src="assets/speech-sync.js" data-app="songs"></script><script defer src="assets/speech-entry.js" data-app="songs"></script>
 <script defer src="assets/help.js"></script><script defer src="assets/report.js"></script><script defer src="assets/timing.js"></script><script defer src="assets/song-words.js"></script><script defer src="assets/app.js"></script><script defer src="assets/update-note.js" data-manual data-home="body[data-view=home]"></script><script defer src="assets/pwa.js"></script>
+<link rel="stylesheet" href="assets/suite-motion.css"><script defer src="assets/suite-motion.js"></script>
 </head>
 <body data-view="home">
 <header class="bar">
@@ -49,7 +50,7 @@
   <section data-page="help" hidden id="help"></section>
   <section data-page="tools" hidden dir="rtl" lang="ar">
     <h1>أدوات المعالج</h1><p class="current" id="current-child"></p>
-    <div class="rows"><button type="button" class="row" id="open-accounts"></button><button type="button" class="row" id="open-report"></button><button type="button" class="row" data-open-plan hidden></button><button type="button" class="row" id="open-timing"></button><button type="button" class="row" id="card-words" aria-pressed="false"></button></div>
+    <div class="rows"><button type="button" class="row" id="open-accounts"></button><button type="button" class="row" id="open-report"></button><button type="button" class="row" data-open-plan hidden></button><button type="button" class="row" id="open-timing"></button><button type="button" class="row" id="card-words" role="switch" aria-checked="false" data-sm="card-words"></button></div>
   </section>
   <section data-page="report" hidden dir="rtl" lang="ar" id="report"></section>
   <section data-page="timing" hidden dir="rtl" lang="ar" id="timing"></section>
